@@ -19,6 +19,7 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | Day 11 | AI Integration (Core Java) & FR7-FR8 | Day-11/day11-ai-integration-core-java | Completed |
 | Day 13 | Functional Programming | Day-13/day13-functional-programming | Completed |
 | Day 14 | Streams API | Day-14/day14-streams-api | Completed |
+| Assignment 01 | Modern Java (8–21) | Assignments/Assignment-01-Modern-Java | Completed |
 
 ---
 
@@ -406,4 +407,18 @@ java -cp target/classes com.auction.streams.SalesAnalytics
 
 # Run full Day 14 application (SalesAnalytics + Auction Reports)
 java -jar target/day14-streams-api-1.0-SNAPSHOT.jar
+```
+
+### Assignment 01
+```bash
+cd Assignments/Assignment-01-Modern-Java
+
+# Run all 9 JUnit 5 tests
+mvn clean test
+
+# Build executable JAR
+mvn package
+
+# Run StudentManagement
+java -jar target/assignment-01-modern-java-1.0-SNAPSHOT.jar
 ```
