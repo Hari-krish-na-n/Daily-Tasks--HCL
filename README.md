@@ -17,6 +17,34 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | Day 09 | Generics & AutoCloseable | Day-09/day9-generics | Completed |
 | Day 10 | Memory Management & Profiling | Day-10/day10-memory-management | Completed |
 | Day 11 | AI Integration (Core Java) & FR7-FR8 | Day-11/day11-ai-integration-core-java | Completed |
+| Day 13 | Functional Programming | Day-13/day13-functional-programming | Completed |
+| Day 14 | Streams API | Day-14/day14-streams-api | Completed |
+
+---
+
+## Day 14 Overview: Streams API
+
+A Core Java application applying the **Java Streams API** to a 1,000-order `SalesAnalytics` dataset and refactoring Online Auction System queries and reports with pure, side-effect-free stream pipelines and Collectors.
+
+- **Stream Creation & Operations:** Demonstrated `collection.stream()`, `Stream.of()`, `Arrays.stream()`, `Stream.generate()`, `Stream.iterate()`, intermediate (`filter`, `map`, `flatMap`, `sorted`, `distinct`, `limit`), and terminal (`collect`, `reduce`, `count`, `anyMatch`) operations.
+- **Collectors API:** Applied `groupingBy()`, `partitioningBy()`, `toMap()` (with duplicate-key merge function), `joining()`, `summarizingDouble()`, `summingDouble()`, and `averagingDouble()`.
+- **Sales Analytics (1,000 Orders):** Computed category revenue, top-3 spending customers, delivered/non-delivered partitioning, average basket size, comma-joined product names, and revenue statistics.
+- **Stream Laziness & Parallel Benchmark:** Verified lazy evaluation and single-use consumption (`IllegalStateException` on reuse), and benchmarked sequential vs. parallel streams (`376.40 ms` vs `126.48 ms` on 400,000 CPU-bound elements with identical results).
+- **Auction System Reports:** Refactored `InMemoryBidRepository`, `AuctionManager`, `AuthService`, `BiddingService`, and `AuctionFulfillmentService` to Streams and built `AuctionReportService` for active/approved listings, bid counts, category/status grouping, bidder activity, and seller summaries.
+- **Automated Testing:** 35 automated JUnit 5 tests covering `SalesAnalytics`, `AuctionReportService`, and existing auction services.
+
+---
+
+## Day 13 Overview: Functional Programming
+
+A Core Java application exploring **Functional Programming** in Java 21 via a standalone `FilterEngine` and direct improvements to the Online Auction System.
+
+- **Lambda Expressions & Variable Capture:** Zero-, single-, and multi-parameter lambdas, void vs. return bodies, effectively final variable capture, and replacing anonymous inner classes.
+- **Built-in Functional Interfaces & Composition:** `Predicate<T>`, `Function<T, R>`, `Consumer<T>`, and `Supplier<T>`, plus `Predicate` composition (`and()`, `or()`, `negate()`) and `Function` composition (`andThen()`, `compose()`).
+- **All 4 Method Reference Types:** Static (`FilterEngine::formatProductLine`), bound instance (`inrFormatter::format`), arbitrary object instance (`Product::getName`, `Auction::isApproved`), and constructor references (`Product::new`, `AuctionItem::new`, `User::new`).
+- **Custom `@FunctionalInterface` (`BidValidator`):** Single abstract method contract with `default` `.and()` composition and `static` rule factory.
+- **Auction System Improvements:** Converted `BidValidationStrategy` to `@FunctionalInterface`, replaced `AuthService` role-creation switch with an `EnumMap` lambda factory, and added `Predicate`/`Function`/`Consumer`/`Supplier` hooks across `AuctionManager`, `AuctionService`, `BiddingService`, and `AuctionFulfillmentService`.
+- **Automated Testing:** 28 automated JUnit 5 tests covering `FilterEngine` and functional auction system integrations.
 
 ---
 
@@ -346,3 +374,36 @@ java -jar target/day7-collections-framework-1.0-SNAPSHOT.jar
 java -cp target/day7-collections-framework-1.0-SNAPSHOT.jar com.auction.demo.ListPerformanceBenchmark
 ```
 
+### Day 13
+```bash
+cd Day-13/day13-functional-programming
+
+# Run all 28 JUnit 5 tests
+mvn clean test
+
+# Build and package executable JAR
+mvn package
+
+# Run standalone FilterEngine practice program
+java -cp target/classes com.auction.functional.FilterEngine
+
+# Run full Day 13 application
+java -jar target/day13-functional-programming-1.0-SNAPSHOT.jar
+```
+
+### Day 14
+```bash
+cd Day-14/day14-streams-api
+
+# Run all 35 JUnit 5 tests
+mvn clean test
+
+# Build and package executable JAR
+mvn package
+
+# Run standalone SalesAnalytics practice program
+java -cp target/classes com.auction.streams.SalesAnalytics
+
+# Run full Day 14 application (SalesAnalytics + Auction Reports)
+java -jar target/day14-streams-api-1.0-SNAPSHOT.jar
+```
