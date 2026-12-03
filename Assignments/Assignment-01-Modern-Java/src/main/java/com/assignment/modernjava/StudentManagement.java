@@ -8,6 +8,7 @@ import java.util.OptionalInt;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * HCL Assignment 1 — Modern Java (8-21): Student Management System.
@@ -213,10 +214,15 @@ public class StudentManagement {
      * Highest mark and average mark are computed across ALL students in the collection.
      */
     public static String buildStudentReport(List<Student> students) {
-        int totalCount = (students == null) ? 0 : (int) students.stream().filter(Objects::nonNull).count();
-        long passedCount = countPassedStudents(students);
-        OptionalInt highest = findHighestMark(students);
-        OptionalDouble average = calculateAverageMark(students);
+        List<Student> safeList = (students == null)
+                ? List.of()
+                : students.stream().filter(Objects::nonNull).toList();
+
+        int totalCount = safeList.size();
+        long passedCount = countPassedStudents(safeList);
+        long failedCount = totalCount - passedCount;
+        OptionalInt highest = findHighestMark(safeList);
+        OptionalDouble average = calculateAverageMark(safeList);
 
         String highestDisplay = highest.isPresent() ? String.valueOf(highest.getAsInt()) : "N/A";
         double averageValue = average.orElse(0.0);
@@ -233,17 +239,28 @@ public class StudentManagement {
             performanceSummary = String.format("Needs improvement (%.1f%% pass rate).", passRate);
         }
 
+        String gradeDetails = safeList.isEmpty()
+                ? "  No student records available."
+                : safeList.stream()
+                        .map(s -> String.format("  ID: %-3d | %-16s | Marks: %3d | Grade: %s",
+                                s.id(), s.name(), s.marks(), calculateGrade(s.marks())))
+                        .collect(Collectors.joining(System.lineSeparator()));
+
         return """
                 +----------------------------------------------------------+
-                |  Assignment 1: Modern Java (8-21) - Student Report       |
+                |  Part A (Assignments 1 & 2): Student Performance Report  |
                 +----------------------------------------------------------+
                 |  Total Students        : %-31d |
                 |  Passed Students (>=50): %-31d |
+                |  Failed Students (< 50): %-31d |
                 |  Highest Mark (All)    : %-31s |
                 |  Average Mark (All)    : %-31.2f |
                 +----------------------------------------------------------+
                 |  Summary: %-46s |
                 +----------------------------------------------------------+
-                """.formatted(totalCount, passedCount, highestDisplay, averageValue, performanceSummary);
+                Student Grade Details:
+                %s
+                """.formatted(totalCount, passedCount, failedCount, highestDisplay, averageValue,
+                performanceSummary, gradeDetails);
     }
 }

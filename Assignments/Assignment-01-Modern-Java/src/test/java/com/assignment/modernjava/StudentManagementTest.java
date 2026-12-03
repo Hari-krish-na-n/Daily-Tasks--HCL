@@ -116,12 +116,16 @@ public class StudentManagementTest {
     @DisplayName("Text-block report contains title and accurate statistics")
     void testTextBlockReport() {
         String report = StudentManagement.buildStudentReport(students);
-        assertTrue(report.contains("Assignment 1: Modern Java (8-21) - Student Report"));
-        assertTrue(report.contains("12"));
-        assertTrue(report.contains("9"));
-        assertTrue(report.contains("96"));
-        assertTrue(report.contains("64.58"));
+        assertTrue(report.contains("Part A (Assignments 1 & 2): Student Performance Report"));
+        assertTrue(report.contains("Total Students        : 12"));
+        assertTrue(report.contains("Passed Students (>=50): 9"));
+        assertTrue(report.contains("Failed Students (< 50): 3"));
+        assertTrue(report.contains("Highest Mark (All)    : 96"));
+        assertTrue(report.contains("Average Mark (All)    : 64.58"));
         assertTrue(report.contains("75.0% pass rate"));
+        assertTrue(report.contains("Student Grade Details:"));
+        assertTrue(report.contains("Grade: A"));
+        assertTrue(report.contains("Grade: F"));
     }
 
     @Test

@@ -19,6 +19,14 @@ Demonstrate key Modern Java features (Java 8 through Java 21) in a clean, beginn
 
 ---
 
+## Submission Artifacts
+
+- **Source Code:** [Student.java](src/main/java/com/assignment/modernjava/Student.java), [StudentManagement.java](src/main/java/com/assignment/modernjava/StudentManagement.java), [StudentManagementTest.java](src/test/java/com/assignment/modernjava/StudentManagementTest.java)
+- **Sample Output:** [results/sample-output.txt](results/sample-output.txt)
+- **One-Page Explanation:** [docs/ONE_PAGE_EXPLANATION.md](docs/ONE_PAGE_EXPLANATION.md)
+
+---
+
 ## Concepts Explained Simply (Reviewer Guide)
 
 ### 1. `Student` Record ([Student.java](src/main/java/com/assignment/modernjava/Student.java))
@@ -134,15 +142,29 @@ Saved in [results/sample-output.txt](results/sample-output.txt):
 
 5. Formatted Student Performance Report (Text Block):
 +----------------------------------------------------------+
-|  Assignment 1: Modern Java (8-21) - Student Report       |
+|  Part A (Assignments 1 & 2): Student Performance Report  |
 +----------------------------------------------------------+
 |  Total Students        : 12                              |
 |  Passed Students (>=50): 9                               |
+|  Failed Students (< 50): 3                               |
 |  Highest Mark (All)    : 96                              |
 |  Average Mark (All)    : 64.58                           |
 +----------------------------------------------------------+
 |  Summary: Strong overall performance (75.0% pass rate).  |
 +----------------------------------------------------------+
+Student Grade Details:
+  ID: 101 | Aarav Sharma     | Marks:  96 | Grade: A
+  ID: 102 | Diya Nair        | Marks:  85 | Grade: B
+  ID: 103 | Karthik Rao      | Marks:  74 | Grade: C
+  ID: 104 | Meera Krishnan   | Marks:  63 | Grade: D
+  ID: 105 | Rohan Verma      | Marks:  55 | Grade: E
+  ID: 106 | Sneha Iyer       | Marks:  50 | Grade: E
+  ID: 107 | Vikram Das       | Marks:  48 | Grade: F
+  ID: 108 | Pooja Patel      | Marks:  32 | Grade: F
+  ID: 109 | Arjun Menon      | Marks:  90 | Grade: A
+  ID: 110 | Neha Gupta       | Marks:  80 | Grade: B
+  ID: 111 | Siddharth Joshi  | Marks:  60 | Grade: D
+  ID: 112 | Kavya Reddy      | Marks:  42 | Grade: F
 
 6. Student Grades (Switch Expression):
   ID: 101 | Name: Aarav Sharma       | Marks:  96 | Grade: A
