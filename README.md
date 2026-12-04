@@ -1,6 +1,6 @@
-# Daily Tasks & Assignments – HCL Java Training
+# Daily Tasks – HCL Java Training
 
-Repository tracking daily Core Java learning, labs, assignments, and the progressive **Online Auction System** built throughout the HCL training program (Java 21, Maven, JUnit 5).
+Repository tracking daily Core Java learning, labs, and the progressive **Online Auction System** built throughout the HCL training program (Java 21, Maven, JUnit 5).
 
 ## Overall Content & Architecture
 
@@ -10,7 +10,6 @@ Repository tracking daily Core Java learning, labs, assignments, and the progres
   - **Bidding, Proxy Bidding & Anti-Sniping (`FR4`–`FR6`):** `BiddingService` and `@FunctionalInterface` `BidValidationStrategy` (`StandardBidValidationStrategy`, `PremiumBidValidationStrategy`, and lambda rules).
   - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), and Modern Java `record` DTOs / Text Block templates.
 - **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17).
-- **Assignments (`Assignments/`):** Standalone graded modules (also mirrored to [ASSIGNMENTS-HCL](https://github.com/Hari-krish-na-n/ASSIGNMENTS-HCL)) starting with `Assignment-01-Modern-Java`.
 
 ## Daily Progress Tracker
 
@@ -32,7 +31,6 @@ Repository tracking daily Core Java learning, labs, assignments, and the progres
 | Day 15 | Optional & Date/Time (Core Java) | Day-15/day15-optional-datetime | Completed |
 | Day 16 | Concurrency Essentials | Day-16/day16-concurrency-essentials | Completed |
 | Day 17 | Java 9–21 Features + Immutable Collections & Modern APIs | Day-17/day17-java-9-21-features | Completed |
-| Assignment 01 | Modern Java (8–21) | Assignments/Assignment-01-Modern-Java | Completed |
 
 ---
 
@@ -67,18 +65,6 @@ A Core Java module eliminating null-returning lookups and standardizing `java.ti
 - **`SubscriptionCalculator` (`java.time`):** Expiry calculation (`LocalDate` + `Period`), days remaining (`ChronoUnit.DAYS` + injectable `Clock`), grace period, `Period` vs `Duration`, `DateTimeFormatter`, and `Asia/Kolkata` (IST) ↔ `UTC` `ZonedDateTime`/`Instant` conversions.
 - **Auction Date/Time Validation:** Validated `endTime.isAfter(startTime)` on `Auction`, added `isActiveAt`, `getRemainingDuration`, and `Clock` injection in `AuctionManager` and `BiddingService`.
 - **Automated Testing:** 40 automated JUnit 5 tests passing (`OptionalAndDateTimeTest`, `SubscriptionCalculatorTest`, and auction tests).
-
----
-
-## Assignment 01 Overview: Modern Java (8–21)
-
-A standalone **Student Management** module demonstrating Modern Java (8–21) features across 12 deterministic student records:
-
-- **Java Record (`Student`):** Immutable `record Student(int id, String name, int marks)` with compact constructor validation (`id > 0`, non-blank `name`, `marks` in `0–100`).
-- **Functional Interfaces:** `Predicate<Student>` (`marks >= 50`), `Function<Student, String>`, and `Consumer<String>` chained cleanly without duplicating logic.
-- **Streams API & `Optional`:** Computes passed count (`9`), highest mark (`96`), and average mark (`64.58`), plus null-safe `Optional<Student>` search (`ifPresentOrElse`, `orElse`).
-- **Text Blocks & Switch Expressions:** Multi-line formatted summary report (`""" ... """`) and arrow-syntax `switch` expression mapping marks to grades `A–F`.
-- **Automated Testing:** 9 JUnit 5 tests passing (`mvn clean test`) with sample output saved in `Assignments/Assignment-01-Modern-Java/results/sample-output.txt`.
 
 ---
 
@@ -359,9 +345,6 @@ Day-16/
 Day-17/
 └── day17-java-9-21-features/
 
-Assignments/
-└── Assignment-01-Modern-Java/
-
 .gitignore
 README.md
 ```
@@ -496,20 +479,6 @@ java -cp target/classes com.auction.streams.SalesAnalytics
 
 # Run full Day 14 application (SalesAnalytics + Auction Reports)
 java -jar target/day14-streams-api-1.0-SNAPSHOT.jar
-```
-
-### Assignment 01
-```bash
-cd Assignments/Assignment-01-Modern-Java
-
-# Run all 9 JUnit 5 tests
-mvn clean test
-
-# Build executable JAR
-mvn package
-
-# Run StudentManagement
-java -jar target/assignment-01-modern-java-1.0-SNAPSHOT.jar
 ```
 
 ### Day 15
