@@ -1,6 +1,16 @@
-# Daily Tasks – HCL Training
+# Daily Tasks & Assignments – HCL Java Training
 
-Repository to track daily learning, assessments, and tasks during the HCL training program.
+Repository tracking daily Core Java learning, labs, assignments, and the progressive **Online Auction System** built throughout the HCL training program (Java 21, Maven, JUnit 5).
+
+## Overall Content & Architecture
+
+- **Online Auction System (`Day-01` to `Day-17`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
+  - **Roles & Auth (`FR1`):** `Admin`, `Seller`, `Bidder` extending `User` and `BaseEntity`, backed by `AuthService`.
+  - **Auction Listings & Moderation (`FR2`–`FR3`):** `AuctionManager` managing catalogue state (`PENDING`, `APPROVED`, `REJECTED`, `CLOSED`) and FIFO moderation queue.
+  - **Bidding, Proxy Bidding & Anti-Sniping (`FR4`–`FR6`):** `BiddingService` and `@FunctionalInterface` `BidValidationStrategy` (`StandardBidValidationStrategy`, `PremiumBidValidationStrategy`, and lambda rules).
+  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), and Modern Java `record` DTOs / Text Block templates.
+- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17).
+- **Assignments (`Assignments/`):** Standalone graded modules (also mirrored to [ASSIGNMENTS-HCL](https://github.com/Hari-krish-na-n/ASSIGNMENTS-HCL)) starting with `Assignment-01-Modern-Java`.
 
 ## Daily Progress Tracker
 
@@ -19,7 +29,56 @@ Repository to track daily learning, assessments, and tasks during the HCL traini
 | Day 11 | AI Integration (Core Java) & FR7-FR8 | Day-11/day11-ai-integration-core-java | Completed |
 | Day 13 | Functional Programming | Day-13/day13-functional-programming | Completed |
 | Day 14 | Streams API | Day-14/day14-streams-api | Completed |
+| Day 15 | Optional & Date/Time (Core Java) | Day-15/day15-optional-datetime | Completed |
+| Day 16 | Concurrency Essentials | Day-16/day16-concurrency-essentials | Completed |
+| Day 17 | Java 9–21 Features + Immutable Collections & Modern APIs | Day-17/day17-java-9-21-features | Completed |
 | Assignment 01 | Modern Java (8–21) | Assignments/Assignment-01-Modern-Java | Completed |
+
+---
+
+## Day 17 Overview: Java 9–21 Features + Immutable Collections & Modern APIs
+
+A Core Java module applying standard Java 21 features in a standalone **Shape & Invoice Lab** (`ModernJavaLab`) and across the Online Auction System:
+
+- **Records & Compact Constructors:** `Circle`, `Rectangle`, `Triangle`, `Invoice`, plus auction DTOs `AuctionCloseResult` and `BidResult` converted to immutable `record`s with validation and delegating getters.
+- **Sealed Interfaces & Pattern Matching:** `sealed interface Shape permits Circle, Rectangle, Triangle`, pattern matching for `instanceof`, and exhaustive Java 21 pattern-matching `switch` for area calculations.
+- **Switch Expressions & Text Blocks:** `InvoiceStatus` switch expression, `ListingStatus.getLifecycleGuidance()`, and Text Block templates for invoice emails and `AuctionAsyncService` notifications.
+- **Immutable Collections, `var` & Modern String APIs:** `List.of()`, `Set.of()`, `Map.of()` (`AuctionManager.SUPPORTED_CATEGORIES`, `AuctionAsyncService.STATUS_BADGES`), `isBlank()`, `strip()`, `lines()`, and `repeat()`.
+- **Automated Testing:** 54 automated JUnit 5 tests passing (`ModernJavaLabTest` + carried-forward auction tests).
+
+---
+
+## Day 16 Overview: Concurrency Essentials
+
+A Core Java module exploring multithreading and asynchronous pipelines via `ConcurrencyConceptsDemo`, `PriceAggregator`, and `AuctionAsyncService`:
+
+- **Concurrency Fundamentals:** Direct `Thread` vs `ExecutorService` thread pools, `Runnable` vs `Callable<V>`, blocking `Future.get()`, and `CompletableFuture` (`supplyAsync`, `thenApply`, `thenCombine`, `allOf`, `exceptionally`).
+- **Price Aggregator Lab:** Compares 3 simulated supplier APIs (~1.1s–1.4s each): Sequential (`3,704.11 ms`) vs `ExecutorService + Callable` (`1,408.29 ms`) vs `CompletableFuture` (`1,412.12 ms`), plus graceful failure recovery via `exceptionally()`.
+- **Online Auction Integration:** `AuctionAsyncService` prepares concurrent read-only auction briefings and bulk notifications without altering bidding, reserve, proxy, or anti-sniping rules.
+- **Automated Testing:** 48 automated JUnit 5 tests passing (`PriceAggregatorTest`, `AuctionAsyncServiceTest`, and auction tests).
+
+---
+
+## Day 15 Overview: Optional & Date/Time (Core Java)
+
+A Core Java module eliminating null-returning lookups and standardizing `java.time` across the Online Auction System:
+
+- **Optional Refactoring:** Refactored 11 single-record lookups (`BidRepository.findHighestBid`, `AuctionManager.findById`/`peekNextPending`, `AuctionService.findById`, `AuthService.findById`/`findBidderById`/`findSellerById`/`findByUsername`/`login`, `BiddingService.findAuctionById`/`getAuction`) to return `Optional<T>`, paired with `AuctionNotFoundException`, `BidderNotFoundException`, and `SellerNotFoundException`.
+- **`SubscriptionCalculator` (`java.time`):** Expiry calculation (`LocalDate` + `Period`), days remaining (`ChronoUnit.DAYS` + injectable `Clock`), grace period, `Period` vs `Duration`, `DateTimeFormatter`, and `Asia/Kolkata` (IST) ↔ `UTC` `ZonedDateTime`/`Instant` conversions.
+- **Auction Date/Time Validation:** Validated `endTime.isAfter(startTime)` on `Auction`, added `isActiveAt`, `getRemainingDuration`, and `Clock` injection in `AuctionManager` and `BiddingService`.
+- **Automated Testing:** 40 automated JUnit 5 tests passing (`OptionalAndDateTimeTest`, `SubscriptionCalculatorTest`, and auction tests).
+
+---
+
+## Assignment 01 Overview: Modern Java (8–21)
+
+A standalone **Student Management** module demonstrating Modern Java (8–21) features across 12 deterministic student records:
+
+- **Java Record (`Student`):** Immutable `record Student(int id, String name, int marks)` with compact constructor validation (`id > 0`, non-blank `name`, `marks` in `0–100`).
+- **Functional Interfaces:** `Predicate<Student>` (`marks >= 50`), `Function<Student, String>`, and `Consumer<String>` chained cleanly without duplicating logic.
+- **Streams API & `Optional`:** Computes passed count (`9`), highest mark (`96`), and average mark (`64.58`), plus null-safe `Optional<Student>` search (`ifPresentOrElse`, `orElse`).
+- **Text Blocks & Switch Expressions:** Multi-line formatted summary report (`""" ... """`) and arrow-syntax `switch` expression mapping marks to grades `A–F`.
+- **Automated Testing:** 9 JUnit 5 tests passing (`mvn clean test`) with sample output saved in `Assignments/Assignment-01-Modern-Java/results/sample-output.txt`.
 
 ---
 
@@ -273,6 +332,36 @@ Day-07/
         ├── COLLECTION_TIMING.md
         └── FR1_FR3_IMPLEMENTATION.md
 
+Day-08/
+└── day8-collections-framework/
+
+Day-09/
+└── day9-generics/
+
+Day-10/
+└── day10-memory-management/
+
+Day-11/
+└── day11-ai-integration-core-java/
+
+Day-13/
+└── day13-functional-programming/
+
+Day-14/
+└── day14-streams-api/
+
+Day-15/
+└── day15-optional-datetime/
+
+Day-16/
+└── day16-concurrency-essentials/
+
+Day-17/
+└── day17-java-9-21-features/
+
+Assignments/
+└── Assignment-01-Modern-Java/
+
 .gitignore
 README.md
 ```
@@ -421,4 +510,46 @@ mvn package
 
 # Run StudentManagement
 java -jar target/assignment-01-modern-java-1.0-SNAPSHOT.jar
+```
+
+### Day 15
+```bash
+cd Day-15/day15-optional-datetime
+
+# Run all 40 JUnit 5 tests
+mvn clean test
+
+# Build executable JAR
+mvn package
+
+# Run Day 15 application
+java -jar target/day15-optional-datetime-1.0-SNAPSHOT.jar
+```
+
+### Day 16
+```bash
+cd Day-16/day16-concurrency-essentials
+
+# Run all 48 JUnit 5 tests
+mvn clean test
+
+# Build executable JAR
+mvn package
+
+# Run Day 16 application (Concepts Demo + PriceAggregator + AuctionAsyncService)
+java -jar target/day16-concurrency-essentials-1.0-SNAPSHOT.jar
+```
+
+### Day 17
+```bash
+cd Day-17/day17-java-9-21-features
+
+# Run all 54 JUnit 5 tests
+mvn clean test
+
+# Build executable JAR
+mvn package
+
+# Run Day 17 application (ModernJavaLab + Auction Refactoring Demo)
+java -jar target/day17-java-9-21-features-1.0-SNAPSHOT.jar
 ```
