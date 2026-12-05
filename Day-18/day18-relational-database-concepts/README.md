@@ -93,6 +93,7 @@ All scripts are in [`sql/`](sql/) using **PostgreSQL 16+** (ANSI SQL compatible)
 - [`sql/02_insert_sample_data.sql`](sql/02_insert_sample_data.sql) — Parent-first sample inserts (including `CS105` / `F204` proving insertion-anomaly prevention)
 - [`sql/03_select_queries.sql`](sql/03_select_queries.sql) — Single-table `SELECT`, filtering, sorting, and grouping
 - [`sql/04_relationship_queries.sql`](sql/04_relationship_queries.sql) — `1:N` and `M:N` `INNER JOIN` / `LEFT JOIN` queries and aggregations
+- [`results/sample-output.md`](results/sample-output.md) — Expected query output tables for `03_select_queries.sql` and `04_relationship_queries.sql` (computed from dataset; not live-executed locally)
 
 > **Environment Note:** No local RDBMS server or CLI (`psql`, `mysql`, `sqlite3`) is installed on this workstation, so scripts were verified by manual schema/constraint inspection rather than live execution. Run them in order in PostgreSQL:
 
