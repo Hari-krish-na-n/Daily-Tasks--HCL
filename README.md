@@ -4,12 +4,12 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 
 ## Overall Content & Architecture
 
-- **Online Auction System (`Day-01` to `Day-17`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
+- **Online Auction System (`Day-01` to `Day-18`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
   - **Roles & Auth (`FR1`):** `Admin`, `Seller`, `Bidder` extending `User` and `BaseEntity`, backed by `AuthService`.
   - **Auction Listings & Moderation (`FR2`–`FR3`):** `AuctionManager` managing catalogue state (`PENDING`, `APPROVED`, `REJECTED`, `CLOSED`) and FIFO moderation queue.
   - **Bidding, Proxy Bidding & Anti-Sniping (`FR4`–`FR6`):** `BiddingService` and `@FunctionalInterface` `BidValidationStrategy` (`StandardBidValidationStrategy`, `PremiumBidValidationStrategy`, and lambda rules).
-  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), and Modern Java `record` DTOs / Text Block templates.
-- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17).
+  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), Modern Java `record` DTOs / Text Block templates, and Day 18 Relational Database & ER Modeling.
+- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17, and the `college_registrations` 0NF → 3NF Normalization Workshop + PostgreSQL SQL Scripts on Day 18).
 
 ## Daily Progress Tracker
 
@@ -31,6 +31,18 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 | Day 15 | Optional & Date/Time (Core Java) | Day-15/day15-optional-datetime | Completed |
 | Day 16 | Concurrency Essentials | Day-16/day16-concurrency-essentials | Completed |
 | Day 17 | Java 9–21 Features + Immutable Collections & Modern APIs | Day-17/day17-java-9-21-features | Completed |
+| Day 18 | Relational Database Concepts & Normalization | Day-18/day18-relational-database-concepts | Completed |
+
+---
+
+## Day 18 Overview: Relational Database Concepts & Normalization
+
+A database design and SQL modeling module covering relational fundamentals, normalization from `0NF` to `3NF`, and ER modeling for the Online Auction System:
+
+- **Relational Concepts & RDBMS vs NoSQL:** Tables, candidate/primary/foreign keys, referential integrity (`ON DELETE RESTRICT`), `1:1` / `1:N` / `M:N` cardinalities, junction tables, and ACID vs BASE trade-offs (`RELATIONAL-DATABASE-CONCEPTS.md`).
+- **College Registration Normalization Workshop (`0NF → 3NF`):** Decomposed the flat `college_registrations` dataset (`Student, Courses, Faculty, Fees`) into 4 normalized 3NF tables (`students`, `faculty`, `courses`, `registrations`), eliminating repeating groups, partial dependencies, transitive dependencies, and insertion/update/deletion anomalies.
+- **PostgreSQL SQL Scripts:** Constraint-enforced DDL, parent-first sample data inserts, single-table queries, and `1:N` / `M:N` `JOIN` queries in `sql/01`–`04_*.sql`.
+- **Mermaid ER Diagrams:** Matching `college-registration-er-diagram.md` and `auction-system-er-diagram.md` derived strictly from the verified Java entities (`User`, `Admin`, `Seller`, `Bidder`, `Auction`, `Bid`, `PROXY_BID`, `Settlement`).
 
 ---
 
@@ -345,6 +357,9 @@ Day-16/
 Day-17/
 └── day17-java-9-21-features/
 
+Day-18/
+└── day18-relational-database-concepts/
+
 .gitignore
 README.md
 ```
@@ -521,4 +536,15 @@ mvn package
 
 # Run Day 17 application (ModernJavaLab + Auction Refactoring Demo)
 java -jar target/day17-java-9-21-features-1.0-SNAPSHOT.jar
+```
+
+### Day 18
+```bash
+cd Day-18/day18-relational-database-concepts
+
+# Execute SQL scripts sequentially in PostgreSQL 16+
+psql -U postgres -d college_db -f sql/01_create_tables.sql
+psql -U postgres -d college_db -f sql/02_insert_sample_data.sql
+psql -U postgres -d college_db -f sql/03_select_queries.sql
+psql -U postgres -d college_db -f sql/04_relationship_queries.sql
 ```
