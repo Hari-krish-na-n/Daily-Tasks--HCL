@@ -4,12 +4,12 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 
 ## Overall Content & Architecture
 
-- **Online Auction System (`Day-01` to `Day-18`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
+- **Online Auction System (`Day-01` to `Day-19`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
   - **Roles & Auth (`FR1`):** `Admin`, `Seller`, `Bidder` extending `User` and `BaseEntity`, backed by `AuthService`.
   - **Auction Listings & Moderation (`FR2`–`FR3`):** `AuctionManager` managing catalogue state (`PENDING`, `APPROVED`, `REJECTED`, `CLOSED`) and FIFO moderation queue.
   - **Bidding, Proxy Bidding & Anti-Sniping (`FR4`–`FR6`):** `BiddingService` and `@FunctionalInterface` `BidValidationStrategy` (`StandardBidValidationStrategy`, `PremiumBidValidationStrategy`, and lambda rules).
-  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), Modern Java `record` DTOs / Text Block templates, and Day 18 Relational Database & ER Modeling.
-- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17, and the `college_registrations` 0NF → 3NF Normalization Workshop + PostgreSQL SQL Scripts on Day 18).
+  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), Modern Java `record` DTOs / Text Block templates, Day 18 Relational Database & ER Modeling, and Day 19 MySQL CRUD Operations.
+- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17, `college_registrations` Normalization Workshop on Day 18, and `hcl_day19_crud` Employees & Departments MySQL CRUD Lab on Day 19).
 
 ## Daily Progress Tracker
 
@@ -32,6 +32,18 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 | Day 16 | Concurrency Essentials | Day-16/day16-concurrency-essentials | Completed |
 | Day 17 | Java 9–21 Features + Immutable Collections & Modern APIs | Day-17/day17-java-9-21-features | Completed |
 | Day 18 | Relational Database Concepts & Normalization | Day-18/day18-relational-database-concepts | Completed |
+| Day 19 | CRUD Operations (MySQL) | Day-19/day19-crud-operations | Completed |
+
+---
+
+## Day 19 Overview: CRUD Operations (MySQL)
+
+A MySQL 8.0+ (`InnoDB`) practical module covering DDL vs DML, exact monetary types (`DECIMAL`), CRUD operations, 12 filtering/sorting/JOIN exercises, safe transactions, and isolated Online Auction System CRUD SQL scripts:
+
+- **Concepts & SQL Safety:** Covers `CREATE`, `INSERT`, `SELECT`, `UPDATE`, `DELETE`, DDL vs DML vs DQL, `INT`/`VARCHAR`/`DECIMAL`/`DATE`/`DATETIME`/`BOOLEAN`, `WHERE` safety rules, and `START TRANSACTION`/`COMMIT`/`ROLLBACK` (`CRUD-AND-SQL-CONCEPTS.md`).
+- **Employees & Departments Lab (`hcl_day19_crud`):** Repeatable `schema.sql` with `InnoDB`, PK/FK/UNIQUE/CHECK/DEFAULT constraints, and `seed.sql` inserting 6 departments (`101`–`106`) and 32 realistic employees (`1001`–`1032`, including 5 `NULL` phone numbers).
+- **12 Numbered Exercises & Transactions (`queries.sql` / `CRUD-EXERCISES.md`):** Practice `INSERT`, `UPDATE`, `DELETE`, `WHERE`, `IN`, `BETWEEN`, `LIKE` (`A%`, `%n`, `%ar%`), `IS NULL`, `ORDER BY`, `LIMIT 5`, `INNER JOIN`, `AND`/`OR`/`NOT`, plus `COMMIT` and `ROLLBACK` demonstrations.
+- **Online Auction System CRUD (`auction-crud-examples.sql`):** Maps FR1–FR8 operations onto verified entities (`users`, `admins`, `sellers`, `bidders`, `auctions`, `bids`, `proxy_bids`, `settlements`) inside an isolated test database (`hcl_day19_auction_test`).
 
 ---
 
@@ -360,6 +372,9 @@ Day-17/
 Day-18/
 └── day18-relational-database-concepts/
 
+Day-19/
+└── day19-crud-operations/
+
 .gitignore
 README.md
 ```
@@ -547,4 +562,15 @@ psql -U postgres -d college_db -f sql/01_create_tables.sql
 psql -U postgres -d college_db -f sql/02_insert_sample_data.sql
 psql -U postgres -d college_db -f sql/03_select_queries.sql
 psql -U postgres -d college_db -f sql/04_relationship_queries.sql
+```
+
+### Day 19
+```bash
+cd Day-19/day19-crud-operations/sql
+
+# Execute scripts sequentially in MySQL 8.0+ (InnoDB)
+mysql -u root -p < schema.sql
+mysql -u root -p < seed.sql
+mysql -u root -p < queries.sql
+mysql -u root -p < auction-crud-examples.sql
 ```
