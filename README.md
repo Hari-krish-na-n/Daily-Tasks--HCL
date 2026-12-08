@@ -33,6 +33,17 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 | Day 17 | Java 9–21 Features + Immutable Collections & Modern APIs | Day-17/day17-java-9-21-features | Completed |
 | Day 18 | Relational Database Concepts & Normalization | Day-18/day18-relational-database-concepts | Completed |
 | Day 19 | CRUD Operations (MySQL) | Day-19/day19-crud-operations | Completed |
+| Day 20 | Joins & Aggregations (MySQL) | Day-20/day20-joins-aggregations | SQL & Docs Ready (Pending MySQL Run) |
+
+---
+
+## Day 20 Overview: Joins & Aggregations (MySQL)
+
+A MySQL 8.0+ (`InnoDB`) practical module covering SQL `JOIN`s (`INNER`, `LEFT`, `RIGHT`, `FULL OUTER` emulation via `UNION`, and `SELF JOIN`), aggregation functions (`COUNT`, `SUM`, `AVG`, `MAX`, `MIN`), `GROUP BY`, `HAVING` vs `WHERE`, `COUNT(*)` vs `COUNT(column)`, 10 e-commerce reporting queries, and 5 Online Auction System business reports:
+
+- **Concepts & Validation Guides:** Covers all five `JOIN` types, `UNION` vs `UNION ALL`, `GROUP BY`, `HAVING` vs `WHERE`, and duplicate-row prevention (`concepts/SQL-JOINS-AND-AGGREGATIONS.md`, `exercises/TEN-ECOMMERCE-REPORTS.md`).
+- **E-Commerce Lab (`hcl_day20_ecommerce`):** 7 `InnoDB` tables (`customers`, `categories`, `suppliers`, `products`, `orders`, `order_items`, `employees`) seeded with 10 customers (2 with 0 orders), 5 categories, 8 suppliers (1 with 0 products), 20 products (1 with `NULL` supplier, 3 with 0 sales), 20 orders, 32 `order_items`, and 8 employees (2 top-level managers).
+- **10 E-Commerce & 5 Auction Reports:** Implemented in `sql/joins.sql` and `sql/project-reports.sql` (read-only queries against verified Day 18/19 `hcl_day19_auction_test` tables using pre-aggregation to avoid row multiplication).
 
 ---
 
@@ -573,4 +584,18 @@ mysql -u root -p < schema.sql
 mysql -u root -p < seed.sql
 mysql -u root -p < queries.sql
 mysql -u root -p < auction-crud-examples.sql
+```
+
+### Day 20
+```bash
+cd Day-20/day20-joins-aggregations/sql
+
+# Execute e-commerce lab and 10 reporting questions
+mysql -u root -p < schema.sql
+mysql -u root -p < seed.sql
+mysql -u root -p -t < joins.sql
+
+# Execute Online Auction System prerequisite and 5 business reports
+mysql -u root -p < ../../Day-19/day19-crud-operations/sql/auction-crud-examples.sql
+mysql -u root -p -t < project-reports.sql
 ```
