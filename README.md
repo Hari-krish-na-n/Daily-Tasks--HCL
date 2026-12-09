@@ -4,12 +4,12 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 
 ## Overall Content & Architecture
 
-- **Online Auction System (`Day-01` to `Day-19`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
+- **Online Auction System (`Day-01` to `Day-21`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
   - **Roles & Auth (`FR1`):** `Admin`, `Seller`, `Bidder` extending `User` and `BaseEntity`, backed by `AuthService`.
   - **Auction Listings & Moderation (`FR2`–`FR3`):** `AuctionManager` managing catalogue state (`PENDING`, `APPROVED`, `REJECTED`, `CLOSED`) and FIFO moderation queue.
   - **Bidding, Proxy Bidding & Anti-Sniping (`FR4`–`FR6`):** `BiddingService` and `@FunctionalInterface` `BidValidationStrategy` (`StandardBidValidationStrategy`, `PremiumBidValidationStrategy`, and lambda rules).
-  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), Modern Java `record` DTOs / Text Block templates, Day 18 Relational Database & ER Modeling, and Day 19 MySQL CRUD Operations.
-- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17, `college_registrations` Normalization Workshop on Day 18, and `hcl_day19_crud` Employees & Departments MySQL CRUD Lab on Day 19).
+  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), Modern Java `record` DTOs / Text Block templates, Day 18 Relational Database & ER Modeling, Day 19 MySQL CRUD Operations, Day 20 Joins & Aggregations, and Day 21 Views, Indexing & Constraints.
+- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17, `college_registrations` Normalization Workshop on Day 18, `hcl_day19_crud` Employees & Departments on Day 19, `hcl_day20_ecommerce` Joins & Aggregations on Day 20, and `hcl_day19_auction_test` Constraints/Indexes/Views/`hcl_day21_cascade_lab` on Day 21).
 
 ## Daily Progress Tracker
 
@@ -34,6 +34,18 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 | Day 18 | Relational Database Concepts & Normalization | Day-18/day18-relational-database-concepts | Completed |
 | Day 19 | CRUD Operations (MySQL) | Day-19/day19-crud-operations | Completed |
 | Day 20 | Joins & Aggregations (MySQL) | Day-20/day20-joins-aggregations | SQL & Docs Ready (Pending MySQL Run) |
+| Day 21 | Views, Indexing & Constraints (MySQL) | Day-21/day21-views-indexing-constraints | SQL & Docs Ready (Pending MySQL Run) |
+
+---
+
+## Day 21 Overview: Views, Indexing & Constraints (MySQL)
+
+Applies constraints, B-tree composite indexes, reporting views, and referential delete rules directly to the Online Auction System MySQL schema (`hcl_day19_auction_test`):
+
+- **Constraints & Negative Tests (`constraints.sql`):** Adds missing `uq_users_email`, `chk_auctions_current_bid`, `chk_settlements_ship_requires_paid`, and `chk_settlements_payout_balance` constraints, plus valid + intentionally invalid test cases (`PK`, `UNIQUE`, `NOT NULL`, `FK`, negative amounts, `CHECK`, `DEFAULT`).
+- **Indexing & `EXPLAIN` (`indexes.sql`, `explain-before.sql`, `explain-after.sql`):** Adds two justified composite B-tree indexes — `idx_auctions_status_endtime (status, end_time)` and `idx_bids_auction_amount (auction_id, amount DESC)` — with leftmost-prefix explanations and before/after `EXPLAIN` queries.
+- **Reporting & Security View (`views.sql`):** Creates read-only `auction_summary_view` using a pre-aggregated `bids` subquery while excluding passwords, emails, and private bidder/escrow data.
+- **Cascade Delete Rules (`cascade-tests.sql`):** Isolated `hcl_day21_cascade_lab` scripts demonstrating `ON DELETE CASCADE`, `ON DELETE SET NULL`, and `ON DELETE RESTRICT` while leaving existing auction tables untouched.
 
 ---
 
@@ -386,6 +398,12 @@ Day-18/
 Day-19/
 └── day19-crud-operations/
 
+Day-20/
+└── day20-joins-aggregations/
+
+Day-21/
+└── day21-views-indexing-constraints/
+
 .gitignore
 README.md
 ```
@@ -598,4 +616,18 @@ mysql -u root -p -t < joins.sql
 # Execute Online Auction System prerequisite and 5 business reports
 mysql -u root -p < ../../Day-19/day19-crud-operations/sql/auction-crud-examples.sql
 mysql -u root -p -t < project-reports.sql
+```
+
+### Day 21
+```bash
+# Ensure hcl_day19_auction_test prerequisite exists, then run Day 21 scripts in order
+mysql -u root -p < Day-19/day19-crud-operations/sql/auction-crud-examples.sql
+
+cd Day-21/day21-views-indexing-constraints
+mysql -u root -p -f < constraints.sql
+mysql -u root -p -t < explain-before.sql
+mysql -u root -p < indexes.sql
+mysql -u root -p -t < explain-after.sql
+mysql -u root -p -f -t < views.sql
+mysql -u root -p -f -t < cascade-tests.sql
 ```
