@@ -4,12 +4,12 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 
 ## Overall Content & Architecture
 
-- **Online Auction System (`Day-01` to `Day-21`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
+- **Online Auction System (`Day-01` to `Day-22`):** Evolves step by step from JVM basics and control flow into a layered Core Java application with:
   - **Roles & Auth (`FR1`):** `Admin`, `Seller`, `Bidder` extending `User` and `BaseEntity`, backed by `AuthService`.
   - **Auction Listings & Moderation (`FR2`–`FR3`):** `AuctionManager` managing catalogue state (`PENDING`, `APPROVED`, `REJECTED`, `CLOSED`) and FIFO moderation queue.
   - **Bidding, Proxy Bidding & Anti-Sniping (`FR4`–`FR6`):** `BiddingService` and `@FunctionalInterface` `BidValidationStrategy` (`StandardBidValidationStrategy`, `PremiumBidValidationStrategy`, and lambda rules).
-  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), Modern Java `record` DTOs / Text Block templates, Day 18 Relational Database & ER Modeling, Day 19 MySQL CRUD Operations, Day 20 Joins & Aggregations, and Day 21 Views, Indexing & Constraints.
-- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17, `college_registrations` Normalization Workshop on Day 18, `hcl_day19_crud` Employees & Departments on Day 19, `hcl_day20_ecommerce` Joins & Aggregations on Day 20, and `hcl_day19_auction_test` Constraints/Indexes/Views/`hcl_day21_cascade_lab` on Day 21).
+  - **Auction Closing, Escrow Settlement & Reporting (`FR7`–`FR8`):** `AuctionFulfillmentService`, generic `CrudRepository<T, ID>` / `BidRepository`, Stream-powered `AuctionReportService`, `Optional` lookups, `java.time` scheduling/subscriptions, `CompletableFuture` async briefings (`AuctionAsyncService`), Modern Java `record` DTOs / Text Block templates, Day 18 Relational Database & ER Modeling, Day 19 MySQL CRUD Operations, Day 20 Joins & Aggregations, Day 21 Views, Indexing & Constraints, and Day 22 Database Transactions & Concurrency Control.
+- **Standalone Labs & Practice Modules:** Dedicated exercises each day (e.g., `FilterEngine` on Day 13, `SalesAnalytics` on Day 14, `SubscriptionCalculator` on Day 15, `PriceAggregator` on Day 16, `ModernJavaLab` on Day 17, `college_registrations` Normalization Workshop on Day 18, `hcl_day19_crud` Employees & Departments on Day 19, `hcl_day20_ecommerce` Joins & Aggregations on Day 20, `hcl_day19_auction_test` / `hcl_day21_cascade_lab` on Day 21, and `hcl_day22_transactions` Bank Transfer & `hcl_day22_auction_tx` Transaction Labs on Day 22).
 
 ## Daily Progress Tracker
 
@@ -35,6 +35,17 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 | Day 19 | CRUD Operations (MySQL) | Day-19/day19-crud-operations | Completed |
 | Day 20 | Joins & Aggregations (MySQL) | Day-20/day20-joins-aggregations | SQL & Docs Ready (Pending MySQL Run) |
 | Day 21 | Views, Indexing & Constraints (MySQL) | Day-21/day21-views-indexing-constraints | SQL & Docs Ready (Pending MySQL Run) |
+| Day 22 | Transactions, ACID & Concurrency (MySQL) | Day-22/day22-transactions | SQL & Docs Ready (Pending MySQL Run) |
+
+---
+
+## Day 22 Overview: Database Transactions (MySQL / InnoDB)
+
+A MySQL 8.0+ (`InnoDB`) practical module covering ACID properties, autocommit, savepoints, isolation levels, lost updates, row-level locks, and transactional bid placement:
+
+- **Concepts & Concurrency Guides (`concepts/`):** Explains transactions, ACID, `START TRANSACTION`/`COMMIT`/`ROLLBACK`/`SAVEPOINT`, `@@autocommit`, all 4 isolation levels (`READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ`, `SERIALIZABLE`), dirty/non-repeatable/phantom reads, and a two-session Lost Update vs `SELECT ... FOR UPDATE` walkthrough (`LOST-UPDATE-DEMO.md`).
+- **Bank Transfer Lab (`hcl_day22_transactions`):** Repeatable `schema.sql` & `seed.sql` (4 accounts totaling `INR 92,000.00` + `transfer_logs`), plus `bank-transfer.sql` covering successful `COMMIT`, controlled failure `ROLLBACK`, and `SAVEPOINT` / `ROLLBACK TO SAVEPOINT`.
+- **Online Auction Transaction (`auction-transactions.sql`):** Implements atomic FR4/FR6 bid placement with `SELECT ... FOR UPDATE` row locking and anti-sniping extension, plus controlled minimum-increment failure `ROLLBACK` in isolated `hcl_day22_auction_tx`.
 
 ---
 
@@ -404,6 +415,9 @@ Day-20/
 Day-21/
 └── day21-views-indexing-constraints/
 
+Day-22/
+└── day22-transactions/
+
 .gitignore
 README.md
 ```
@@ -630,4 +644,17 @@ mysql -u root -p < indexes.sql
 mysql -u root -p -t < explain-after.sql
 mysql -u root -p -f -t < views.sql
 mysql -u root -p -f -t < cascade-tests.sql
+```
+
+### Day 22
+```bash
+cd Day-22/day22-transactions/sql
+
+# Execute Bank Transfer Transaction Lab
+mysql -u root -p < schema.sql
+mysql -u root -p < seed.sql
+mysql -u root -p -t < bank-transfer.sql
+
+# Execute Isolated Online Auction System Transaction Lab
+mysql -u root -p -t < auction-transactions.sql
 ```
