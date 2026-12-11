@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.DoubleSummaryStatistics;
 import java.util.List;
@@ -139,5 +140,24 @@ public class AuctionReportServiceTest {
         assertEquals(1L, priya.approvedCount());
         assertEquals(1L, priya.closedCount());
         assertEquals(286000.0, priya.totalCurrentValue(), 0.001);
+    }
+
+    @Test
+    @DisplayName("Day 23 Improvement - Active auction display summaries and BigDecimal status totals")
+    void testDay23ActiveDisplayAndStatusSummaries() {
+        List<String> display = reportService.getActiveAuctionDisplaySummaries(auctions, now);
+        assertEquals(List.of(
+                "MacBook Pro - Current Bid: INR 135,000.00",
+                "Rolex Watch - Current Bid: INR 240,000.00"
+        ), display);
+
+        Map<ListingStatus, AuctionReportService.StatusAuctionSummary> byStatus =
+                reportService.summarizeAuctionsByStatus(auctions);
+        assertEquals(2L, byStatus.get(ListingStatus.APPROVED).auctionCount());
+        assertEquals(new BigDecimal("375000.00"), byStatus.get(ListingStatus.APPROVED).totalCurrentBidValue());
+        assertEquals(1L, byStatus.get(ListingStatus.PENDING).auctionCount());
+        assertEquals(new BigDecimal("15000.00"), byStatus.get(ListingStatus.PENDING).totalCurrentBidValue());
+        assertEquals(1L, byStatus.get(ListingStatus.CLOSED).auctionCount());
+        assertEquals(new BigDecimal("46000.00"), byStatus.get(ListingStatus.CLOSED).totalCurrentBidValue());
     }
 }

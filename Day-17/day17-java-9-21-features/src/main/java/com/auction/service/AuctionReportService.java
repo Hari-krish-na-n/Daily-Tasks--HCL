@@ -4,10 +4,14 @@ import com.auction.model.Auction;
 import com.auction.model.Bid;
 import com.auction.model.ListingStatus;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.DoubleSummaryStatistics;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
@@ -40,8 +44,14 @@ public class AuctionReportService {
             double totalCurrentValue
     ) {}
 
+    public record StatusAuctionSummary(
+            ListingStatus status,
+            long auctionCount,
+            BigDecimal totalCurrentBidValue
+    ) {}
+
     /**
-     * Lists active auctions (status is APPROVED and endTime is after referenceTime).
+     * Lists active auctions (status is APPROVED, started by referenceTime, and endTime is after referenceTime).
      */
     public List<Auction> getActiveAuctions(List<Auction> auctions, LocalDateTime referenceTime) {
         if (auctions == null) {
@@ -51,8 +61,49 @@ public class AuctionReportService {
         return auctions.stream()
                 .filter(Objects::nonNull)
                 .filter(Auction::isApproved)
+                .filter(a -> a.getStartTime() == null || !now.isBefore(a.getStartTime()))
                 .filter(a -> a.getEndTime() != null && a.getEndTime().isAfter(now))
                 .toList();
+    }
+
+    /**
+     * Day 23 Improvement: Pure read-only formatted summary lines for currently active auctions
+     * sorted deterministically by closing deadline ascending.
+     */
+    public List<String> getActiveAuctionDisplaySummaries(List<Auction> auctions, LocalDateTime referenceTime) {
+        return getActiveAuctions(auctions, referenceTime).stream()
+                .sorted(Comparator.comparing(Auction::getEndTime)
+                        .thenComparingInt(Auction::getId))
+                .map(a -> String.format(Locale.US, "%s - Current Bid: INR %,.2f",
+                        a.getProductName(),
+                        BigDecimal.valueOf(a.getCurrentBid()).setScale(2, RoundingMode.HALF_UP)))
+                .toList();
+    }
+
+    /**
+     * Day 23 Improvement: Groups auctions by ListingStatus with counts and exact BigDecimal totals.
+     */
+    public Map<ListingStatus, StatusAuctionSummary> summarizeAuctionsByStatus(List<Auction> auctions) {
+        if (auctions == null || auctions.isEmpty()) {
+            return Map.of();
+        }
+        return auctions.stream()
+                .filter(Objects::nonNull)
+                .collect(Collectors.groupingBy(
+                        Auction::getStatus,
+                        () -> new EnumMap<>(ListingStatus.class),
+                        Collectors.collectingAndThen(
+                                Collectors.toList(),
+                                list -> new StatusAuctionSummary(
+                                        list.get(0).getStatus(),
+                                        list.size(),
+                                        list.stream()
+                                                .map(a -> BigDecimal.valueOf(a.getCurrentBid()))
+                                                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                                                .setScale(2, RoundingMode.HALF_UP)
+                                )
+                        )
+                ));
     }
 
     /**
