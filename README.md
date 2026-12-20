@@ -37,6 +37,28 @@ Repository tracking daily Core Java learning, labs, and the progressive **Online
 | Day 21 | Views, Indexing & Constraints (MySQL) | Day-21/day21-views-indexing-constraints | SQL & Docs Ready (Pending MySQL Run) |
 | Day 22 | Transactions, ACID & Concurrency (MySQL) | Day-22/day22-transactions | SQL & Docs Ready (Pending MySQL Run) |
 | Day 23 | AI Integration (Modern Java + SQL) | Day-23/day23-ai-integration-modern-java-sql | Java Verified (55+5 Tests) / SQL Pending Run |
+| Day 25 | Spring Core Concepts (`NotificationLab` + Bean Plan) | Day-25/day25-spring-core-concepts | Verified (8 Tests) |
+| Day 26 | Spring Boot Fundamentals (`auctionhub-service`) | Day-26/day26-spring-boot-fundamentals | Verified (6 Tests, dev/prod JARs) |
+| Day 27 | REST Design Principles & API Contracts | Day-27/day27-rest-design-principles | Completed (Design Docs) |
+| Day 28 | RESTful API Development Part 1 (Books & Product API) | Day-28/day28-restful-api-development | Verified (3 MockMvc Tests) |
+| Day 29 | RESTful API Development Part 2 (JSON/XML, PATCH, Nested) | Day-29/day29-restful-api-development | Verified (3 MockMvc Tests) |
+
+---
+
+## Day 26–29 Overview: Spring Boot & RESTful Web Services
+
+Builds from Spring Boot fundamentals into resource-oriented REST API design and implementation (consolidated in [docs/DAY-26-TO-29-LEARNING-GUIDE.md](./docs/DAY-26-TO-29-LEARNING-GUIDE.md)):
+
+- **Day 26 (`auctionhub-service`):** Spring Boot `3.4.5` + Java 21 app demonstrating starters, `@ConfigurationProperties`, `@ConditionalOnClass` / `@ConditionalOnProperty` / `@ConditionalOnMissingBean`, `dev`/`prod`/`test` YAML profiles, Actuator (`/actuator/health`, `/actuator/info`), DevTools, and `--debug` auto-configuration reporting (`6/6` tests passing, `dev` & `prod` JARs verified).
+- **Day 27 (`REST_API_DESIGN.md`):** Resource-oriented REST specification covering the School Library API, 12 anti-pattern critiques, safe/idempotent semantics, statelessness, HATEOAS, and the AuctionHub endpoint contract (implemented vs proposed).
+- **Day 28 (`day28-restful-api-development`):** Layered in-memory Books API (`/api/v1/books`) and educational AuctionHub Product API (`/api/v1/products`) with DTO `record`s, Bean Validation, `201 Created` + `Location`, `204 No Content`, and Postman collection (`3/3` MockMvc tests passing).
+- **Day 29 (`day29-restful-api-development`):** Extends Day 28 with JSON/XML content negotiation (`jackson-dataformat-xml`, `406`/`415`), null-safe `PATCH`, nested routes (`/api/v1/authors/{authorId}/books/{bookId}`, `/api/v1/categories/{categoryId}/products`), URI versioning, and Postman `pm.test` scripts (`3/3` MockMvc tests passing).
+
+---
+
+## Day 25 Overview: Spring Core Concepts (`NotificationLab` + Bean Plan)
+
+Standalone Spring Core `6.2.6` (`AnnotationConfigApplicationContext`) lab demonstrating IoC, strict constructor injection (`@Primary` vs `@Qualifier`), `@Component` / `@Service` / `@Repository` / `@Configuration` / `@Bean`, Singleton vs Prototype scopes (`==` and `System.identityHashCode()`), and `@PostConstruct` / `@PreDestroy` lifecycle callbacks (`8/8` JUnit 5 tests passing), paired with [AUCTION-SPRING-BEAN-PLAN.md](./Day-25/day25-spring-core-concepts/AUCTION-SPRING-BEAN-PLAN.md).
 
 ---
 
