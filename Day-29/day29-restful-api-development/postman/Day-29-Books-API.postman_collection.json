@@ -1,0 +1,235 @@
+{
+  "info": {
+    "name": "Day 29 - Content Negotiation, PATCH & Nested Resources",
+    "description": "Postman collection for Day 29 RESTful API Development Part 2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET Books as JSON (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Content-Type is JSON', function () { pm.response.to.be.json; });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/books", "host": ["{{baseUrl}}"], "path": ["api", "v1", "books"] }
+      }
+    },
+    {
+      "name": "GET Book as XML (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Response contains XML tag', function () { pm.expect(pm.response.text()).to.include('<BookResponse>'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/xml" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/books/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "books", "1"] }
+      }
+    },
+    {
+      "name": "POST Book with JSON (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('Location header present', function () { pm.response.to.have.header('Location'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorId\": 1,\n  \"title\": \"Event-Driven Services in Java\",\n  \"author\": \"Ananya Rao\",\n  \"isbn\": \"978-0-1000-0088-8\",\n  \"category\": \"Architecture\",\n  \"price\": 780.00,\n  \"publishedYear\": 2026\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/v1/books", "host": ["{{baseUrl}}"], "path": ["api", "v1", "books"] }
+      }
+    },
+    {
+      "name": "PUT Book Full Replacement (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"authorId\": 1,\n  \"title\": \"Modern Java Architecture Revised\",\n  \"author\": \"Ananya Rao\",\n  \"isbn\": \"978-0-1000-0001-1\",\n  \"category\": \"Programming\",\n  \"price\": 680.00,\n  \"publishedYear\": 2025\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/v1/books/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "books", "1"] }
+      }
+    },
+    {
+      "name": "PATCH Book Price Only (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Price updated to 450', function () { pm.expect(pm.response.json().price).to.eql(450.0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"price\": 450.00\n}" },
+        "url": { "raw": "{{baseUrl}}/api/v1/books/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "books", "1"] }
+      }
+    },
+    {
+      "name": "DELETE Book (204 No Content)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status code is 204', function () { pm.response.to.have.status(204); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/v1/books/3", "host": ["{{baseUrl}}"], "path": ["api", "v1", "books", "3"] }
+      }
+    },
+    {
+      "name": "GET Nested Author Books (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Returns array', function () { pm.expect(pm.response.json()).to.be.an('array'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/authors/1/books", "host": ["{{baseUrl}}"], "path": ["api", "v1", "authors", "1", "books"] }
+      }
+    },
+    {
+      "name": "GET Nested Category Products (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/categories/1/products", "host": ["{{baseUrl}}"], "path": ["api", "v1", "categories", "1", "products"] }
+      }
+    },
+    {
+      "name": "Missing Nested Resource (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status code is 404', function () { pm.response.to.have.status(404); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/authors/999/books", "host": ["{{baseUrl}}"], "path": ["api", "v1", "authors", "999", "books"] }
+      }
+    },
+    {
+      "name": "Unsupported Content-Type (415 Unsupported Media Type)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status code is 415', function () { pm.response.to.have.status(415); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "text/plain" }],
+        "body": { "mode": "raw", "raw": "plain text payload" },
+        "url": { "raw": "{{baseUrl}}/api/v1/books", "host": ["{{baseUrl}}"], "path": ["api", "v1", "books"] }
+      }
+    },
+    {
+      "name": "Unsupported Accept Header (406 Not Acceptable)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": ["pm.test('Status code is 406', function () { pm.response.to.have.status(406); });"]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "text/plain" }],
+        "url": { "raw": "{{baseUrl}}/api/v1/books/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "books", "1"] }
+      }
+    }
+  ]
+}
