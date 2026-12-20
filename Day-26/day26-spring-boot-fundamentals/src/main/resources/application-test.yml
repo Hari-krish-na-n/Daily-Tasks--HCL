@@ -1,0 +1,7 @@
+auctionhub:
+  name: AuctionHub Test Service
+  description: Automated verification profile for Spring Boot integration tests
+  max-bid-increment: 1500.00
+  environment-label: test
+  features:
+    audit-enabled: true

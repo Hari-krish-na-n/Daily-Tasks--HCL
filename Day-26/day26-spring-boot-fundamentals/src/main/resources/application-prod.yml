@@ -1,0 +1,25 @@
+server:
+  port: 8082
+
+spring:
+  devtools:
+    restart:
+      enabled: false
+
+auctionhub:
+  name: AuctionHub Production Service
+  description: Production-hardened AuctionHub service with strict increment limits and minimal health exposure
+  max-bid-increment: 2500.00
+  environment-label: production
+  features:
+    audit-enabled: true
+
+management:
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    root: INFO
+    com.auctionhub.fundamentals: WARN

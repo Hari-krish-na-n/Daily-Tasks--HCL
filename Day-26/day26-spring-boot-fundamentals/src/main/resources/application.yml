@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: auctionhub-service
+
+server:
+  port: 8080
+
+auctionhub:
+  name: AuctionHub Core Service
+  description: Base Spring Boot fundamentals service for the Online Auction System
+  max-bid-increment: 5000.00
+  environment-label: base
+  features:
+    audit-enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,conditions,env
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: ${auctionhub.name}
+    description: ${auctionhub.description}
+    version: 1.0.0
+    environment: ${auctionhub.environment-label}

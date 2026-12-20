@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  devtools:
+    restart:
+      enabled: true
+
+auctionhub:
+  name: AuctionHub Dev Service
+  description: Development profile with verbose logging, DevTools auto-restart, and relaxed bid increment caps
+  max-bid-increment: 10000.00
+  environment-label: development
+  features:
+    audit-enabled: true
+
+logging:
+  level:
+    com.auctionhub.fundamentals: DEBUG
