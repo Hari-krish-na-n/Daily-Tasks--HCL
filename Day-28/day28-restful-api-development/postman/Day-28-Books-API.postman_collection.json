@@ -1,0 +1,145 @@
+{
+  "info": {
+    "name": "Day 28 - Books & AuctionHub Product API",
+    "description": "Postman collection for Day 28 RESTful API Development Part 1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Book (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Distributed API Patterns\",\n  \"author\": \"Rohan Kulkarni\",\n  \"isbn\": \"978-0-1000-0099-9\",\n  \"category\": \"Architecture\",\n  \"price\": 825.00,\n  \"publishedYear\": 2025\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "books"]
+        }
+      }
+    },
+    {
+      "name": "Get All Books (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/books",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "books"]
+        }
+      }
+    },
+    {
+      "name": "Get Book By ID (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/books/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "books", "1"]
+        }
+      }
+    },
+    {
+      "name": "Update Book PUT (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Modern Java Architecture Revised\",\n  \"author\": \"Ananya Rao\",\n  \"isbn\": \"978-0-1000-0001-1\",\n  \"category\": \"Programming\",\n  \"price\": 699.00,\n  \"publishedYear\": 2025\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/books/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "books", "1"]
+        }
+      }
+    },
+    {
+      "name": "Patch Book Price (200 OK)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"price\": 450.00\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/books/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "books", "1"]
+        }
+      }
+    },
+    {
+      "name": "Search Books By Title (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/books/search?title=Spring",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "books", "search"],
+          "query": [
+            {
+              "key": "title",
+              "value": "Spring"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Books By Category (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/books?category=Programming",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "books"],
+          "query": [
+            {
+              "key": "category",
+              "value": "Programming"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Book (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/books/3",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "books", "3"]
+        }
+      }
+    }
+  ]
+}
