@@ -95,3 +95,32 @@ See the [docs/](docs/) directory:
 - [docs/USER_STORIES.md](docs/USER_STORIES.md): All 8 functional requirements (FR1–FR8) converted into user stories with story points and acceptance criteria.
 - [docs/DEFINITION_OF_DONE.md](docs/DEFINITION_OF_DONE.md): DoD checklist covering compilation, naming conventions, testing, and Git practices.
 - [docs/AGILE_NOTES.md](docs/AGILE_NOTES.md): Beginner-friendly explanation of Agile, Scrum roles, sprints, ceremonies, and estimation.
+
+---
+
+## 6. Sample Output
+
+- Screenshot: [screenshots/day1-output.png](screenshots/day1-output.png)
+- Console Output: [screenshots/console-output.txt](screenshots/console-output.txt)
+
+```text
+===== Java Platform Information =====
+Java Version      : 27
+Java Vendor       : Oracle Corporation
+Operating System  : Windows 11 (v10.0)
+OS Architecture   : amd64
+Working Directory : D:\hcl\Day-01\day1-java-platform-info
+-------------------------------------
+Processors (cores) : 12
+Maximum Heap       : 4006 MB
+Used Heap          : 1 MB
+Free Heap          : 8 MB
+=====================================
+
+--- JVM Execution Flow (Quick Reference) ---
+  .java -> javac -> .class (bytecode)
+  .class -> JVM -> Class Loader -> Runtime Data Areas
+  Runtime Data Areas -> Execution Engine
+  Execution Engine -> Interpreter / JIT -> Machine Code
+--------------------------------------------
+```

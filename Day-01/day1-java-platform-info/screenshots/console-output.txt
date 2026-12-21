@@ -1,0 +1,19 @@
+===== Java Platform Information =====
+Java Version      : 27
+Java Vendor       : Oracle Corporation
+Operating System  : Windows 11 (v10.0)
+OS Architecture   : amd64
+Working Directory : D:\hcl\Day-01\day1-java-platform-info
+-------------------------------------
+Processors (cores) : 12
+Maximum Heap       : 4006 MB
+Used Heap          : 1 MB
+Free Heap          : 8 MB
+=====================================
+
+--- JVM Execution Flow (Quick Reference) ---
+  .java -> javac -> .class (bytecode)
+  .class -> JVM -> Class Loader -> Runtime Data Areas
+  Runtime Data Areas -> Execution Engine
+  Execution Engine -> Interpreter / JIT -> Machine Code
+--------------------------------------------
