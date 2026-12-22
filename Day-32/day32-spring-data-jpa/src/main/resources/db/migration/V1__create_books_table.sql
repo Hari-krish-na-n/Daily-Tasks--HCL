@@ -1,0 +1,13 @@
+CREATE TABLE books (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    title VARCHAR(150) NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    isbn VARCHAR(17) NOT NULL,
+    category VARCHAR(60) NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    published_year INT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT pk_books PRIMARY KEY (id),
+    CONSTRAINT uq_books_isbn UNIQUE (isbn)
+);
