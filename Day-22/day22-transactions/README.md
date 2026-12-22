@@ -88,6 +88,7 @@ mysql -u root -p -t < auction-transactions.sql
 ```
 
 - **Execution & Screenshot Status:** **NOT RUN** locally (see [`evidence/EXECUTION-RESULTS.md`](evidence/EXECUTION-RESULTS.md) for the ACID matrix and manual screenshot capture checklist for `sample-output.png` and `evidence/*.png`).
+- **Captured Output:** [evidence/sample-output.png](evidence/sample-output.png) (`seed.sql` + `bank-transfer.sql` execution)
 
 ---
 
