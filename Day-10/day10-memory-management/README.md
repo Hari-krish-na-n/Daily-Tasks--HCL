@@ -223,3 +223,9 @@ See full details in [project-memory-review.md](project-memory-review.md):
 - **Scanner Resource Management:** Identified unclosed `Scanner` streams in interactive CLI runners; ensured proper lifecycle closure.
 - **Proxy Tracking Cleanup:** Added `clearProxyLimits(auctionId)` to `BiddingService` to release transient auto-bidding maps when an auction ends, while strictly preserving permanent bid history.
 - **Primitive vs. Wrapper Consistency:** Confirmed all domain IDs (`auctionId`, `bidderId`, `bidId`) use primitive `int` values, completely avoiding boxed `Integer` cache identity issues.
+
+---
+
+## 7. Sample Output
+
+- Screenshot: [screenshots/day10-output.png](screenshots/day10-output.png)
