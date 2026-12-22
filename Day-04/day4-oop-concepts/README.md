@@ -80,3 +80,7 @@ Or execute directly with Maven Exec plugin:
 ```bash
 mvn compile exec:java -Dexec.mainClass="com.auction.app.AuctionApp"
 ```
+
+## Sample Output
+
+- Screenshot: [screenshots/day4-output.png](screenshots/day4-output.png)
