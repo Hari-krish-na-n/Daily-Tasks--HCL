@@ -120,3 +120,10 @@ mvn clean package -Pdev
 # Production profile
 mvn clean package -Pprod
 ```
+
+---
+
+## Sample Output
+
+- Screenshot 1: [screenshots/day3-output-1.png](screenshots/day3-output-1.png)
+- Screenshot 2: [screenshots/day3-output-2.png](screenshots/day3-output-2.png)
