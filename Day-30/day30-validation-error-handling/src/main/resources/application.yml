@@ -1,0 +1,9 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: day30-validation-error-handling
+  mvc:
+    problemdetails:
+      enabled: true
