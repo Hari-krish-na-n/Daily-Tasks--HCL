@@ -524,3 +524,9 @@ Spring would inject `BidValidationStrategy` via `@Autowired`. Without Spring, th
 - [x] Pull request steps documented (see Pull Request section above).
 - [x] Daily progress README committed.
 - [x] Changes pushed to the correct repository (Daily Tasks — HCL).
+
+---
+
+## Sample Output
+
+- Screenshot: [screenshots/day5-output.png](screenshots/day5-output.png)
